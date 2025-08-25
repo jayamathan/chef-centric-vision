@@ -15,6 +15,7 @@ import {
   HAClusterWidget,
   PendingApprovalsWidget
 } from "@/components/dashboard-widgets";
+import { InfrastructureTimeline } from "@/components/infrastructure-timeline";
 
 export default function Dashboard() {
   return (
@@ -43,75 +44,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Status Timeline Mock */}
-      <div className="bg-card rounded-lg border border-border p-6">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold">Infrastructure Timeline (Last 24 Hours)</h2>
-          <div className="flex items-center gap-4 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-destructive"></div>
-              <span>Failed Job Instances</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-info"></div>
-              <span>Live Job Instances</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-success"></div>
-              <span>Successful Job Instances</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-muted-foreground"></div>
-              <span>Scheduled Job Instances</span>
-            </div>
-          </div>
-        </div>
-        
-        {/* Timeline Grid */}
-        <div className="h-48 bg-muted/20 rounded-md border border-border/50 relative overflow-hidden">
-          <div className="absolute inset-0 p-4">
-            {/* Grid lines */}
-            <div className="grid grid-cols-24 h-full">
-              {Array.from({length: 24}).map((_, i) => (
-                <div key={i} className="border-r border-border/30 relative">
-                  <div className="absolute bottom-0 left-0 right-0 text-xs text-center text-muted-foreground pb-1">
-                    -{24-i}
-                  </div>
-                </div>
-              ))}
-            </div>
-            
-            {/* Mock data points */}
-            <div className="absolute inset-4">
-              {/* Failed instances */}
-              <div className="absolute top-4 left-[8%] w-2 h-2 bg-destructive rounded-full"></div>
-              <div className="absolute top-6 left-[15%] w-2 h-2 bg-destructive rounded-full"></div>
-              <div className="absolute top-3 left-[25%] w-2 h-2 bg-destructive rounded-full"></div>
-              
-              {/* Success instances */}
-              <div className="absolute bottom-8 left-[10%] w-2 h-2 bg-success rounded-full"></div>
-              <div className="absolute bottom-10 left-[18%] w-2 h-2 bg-success rounded-full"></div>
-              <div className="absolute bottom-12 left-[30%] w-2 h-2 bg-success rounded-full"></div>
-              <div className="absolute bottom-9 left-[45%] w-2 h-2 bg-success rounded-full"></div>
-              
-              {/* Live instances */}
-              <div className="absolute top-1/2 left-[70%] w-2 h-2 bg-info rounded-full"></div>
-              <div className="absolute top-1/2 left-[75%] w-2 h-2 bg-info rounded-full animate-pulse"></div>
-              <div className="absolute top-1/2 left-[82%] w-2 h-2 bg-info rounded-full"></div>
-              
-              {/* Current time marker */}
-              <div className="absolute top-0 bottom-0 right-[8%] w-0.5 bg-primary">
-                <div className="absolute -top-1 -right-2 w-4 h-4 bg-primary rounded-full flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 bg-primary-foreground rounded-full"></div>
-                </div>
-                <div className="absolute -bottom-6 -right-4 text-xs font-medium bg-primary text-primary-foreground px-2 py-1 rounded">
-                  now
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Infrastructure Timeline */}
+      <InfrastructureTimeline />
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
