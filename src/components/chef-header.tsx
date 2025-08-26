@@ -1,4 +1,5 @@
-import { Bell, User, Building, ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { Bell, User, Building, ChevronDown, Search, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
   DropdownMenu, 
@@ -6,10 +7,18 @@ import {
   DropdownMenuItem, 
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { AdvancedSearch } from "@/components/advanced-search";
 
-export function ChefHeader() {
+interface ChefHeaderProps {
+  onToggleAnalytics: () => void;
+  isAnalyticsOpen: boolean;
+}
+
+export function ChefHeader({ onToggleAnalytics, isAnalyticsOpen }: ChefHeaderProps) {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   return (
     <header className="h-16 border-b border-border bg-card flex items-center justify-between px-6">
       <div className="flex items-center gap-4">
@@ -22,6 +31,31 @@ export function ChefHeader() {
       </div>
 
       <div className="flex items-center gap-4">
+        {/* Advanced Search */}
+        <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+          <DialogTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Search className="h-5 w-5" />
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-4xl max-h-[80vh]">
+            <DialogHeader>
+              <DialogTitle>Advanced Search</DialogTitle>
+            </DialogHeader>
+            <AdvancedSearch />
+          </DialogContent>
+        </Dialog>
+
+        {/* Analytics Panel Toggle */}
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={onToggleAnalytics}
+          className={isAnalyticsOpen ? "bg-muted" : ""}
+        >
+          <BarChart3 className="h-5 w-5" />
+        </Button>
+
         {/* Organization Switcher */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

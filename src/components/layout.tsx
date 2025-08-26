@@ -15,7 +15,10 @@ export function Layout() {
         <main className={`flex-1 flex flex-col transition-all duration-300 ${
           isRightPanelOpen ? 'mr-80' : 'mr-0'
         }`}>
-          <ChefHeader />
+          <ChefHeader 
+            onToggleAnalytics={() => setIsRightPanelOpen(!isRightPanelOpen)}
+            isAnalyticsOpen={isRightPanelOpen}
+          />
           <div className="flex-1">
             <Outlet />
           </div>
